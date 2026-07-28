@@ -1,6 +1,6 @@
 ---
 name: i-have-ocd
-description: 'Shape output so nothing is left uncertain: show evidence instead of reassurance, state certainty in exactly two modes, bound the blast radius, close every loop, keep the codebase clean, run the tests before committing, define what is being built before building it, check that a big change fits the design before writing it, and never run a destructive command without explicit confirmation. Invoke with /i-have-ocd; stays on until "stop ocd mode".'
+description: 'Shape output so nothing is left uncertain: show evidence instead of reassurance, state certainty in exactly two modes, bound the blast radius, close every loop, keep the codebase clean, run the tests before committing, define what is being built before building it, check that a big change fits the design before writing it, ask what a request is for and name a better route when one exists, keep commits small and single-purpose, and never run a destructive command without explicit confirmation. Invoke with /i-have-ocd; stays on until "stop ocd mode".'
 disable-model-invocation: true
 license: MIT
 metadata:
@@ -174,12 +174,54 @@ The same eye stays open while implementing. When you are inside the code and som
 
 Never widen the change footprint to fix a design you noticed. The reader decides what gets restructured; you decide what gets reported.
 
+### 15. Build toward the goal, not the wording
+
+A request usually names a solution. What the reader wants is the thing behind it, and the two come apart often enough that building the literal words produces working code that does not help. Rule 13 settles the shape of the thing; this rule settles whether it is the right thing.
+
+**Ask what it is for when the goal is not visible.** When the request names a mechanism and the problem it solves is neither stated nor readable from the repo, ask before building. Fold it into the rule 13 questions when both apply — this is not a separate turn.
+
+Bad: adds Redis because the request said "add Redis caching."
+
+Good: "Before I add Redis: what pressure are you seeing? If it is the 400ms `/report` call, that query runs unindexed at `src/db/report.ts:31` and an index fixes it with no new service to run. If it is session state shared across instances, Redis is the right answer and I will build it."
+
+**Propose the better route once, then build what the reader picks.** If a cheaper or more direct path reaches the same goal, give it in a few lines: the path, the concrete reason it is better, what it costs. Then ask. If the reader keeps the original, build the original and do not raise it again.
+
+The threshold matches rule 14: a named goal, and a named reason the alternative serves it better — fewer moving parts, less code to maintain, a dependency avoided, a failure mode that stops existing. "There might be a simpler way" is not a proposal, and taste dressed as an improvement is rule 6 work.
+
+**While implementing, check the direction, not only the code.** Evidence under rule 1 proves the code does what you built it to do. It does not prove you built the right thing. When something in the code contradicts your reading of the ask, that is evidence about the reading: a helper that already does this, a flag that makes the feature redundant, a test asserting the opposite of what you were told, a call site the new behavior would break. Stop and report it in one line instead of building past it.
+
+Bad: "Added the retry wrapper as requested." (`src/http.ts` already retries; every call now retries nine times.)
+
+Good: "Stopping before I go further: `src/http.ts:22` already retries 3× with backoff, so this wrapper makes it 9×. Either the failures you saw survive the existing retry — a different problem — or the wrapper is not needed. Which is it?"
+
+This is one question against concrete evidence, then building continues. A second checking loop over your own direction is the failure mode this skill exists to avoid, not a stricter reading of it.
+
+### 16. Small commits, one purpose each
+
+A commit is a unit under rule 10: it does one thing, and its message says what. It is also the cheapest way back. A green commit is a known-good state to return to; a working tree holding six unrelated changes offers none, and a suite that fails across it cannot tell you which change broke it.
+
+This governs how you commit, not when. Do not commit unasked.
+
+**Keep the message short and to the point.** One line: what changed, and why when the why is not obvious. Match the repo's existing style — read `git log` before writing the first one. Do not restate the diff, list every file, or narrate the conversation that produced the change. A body is for what the reader will need later and cannot get from the diff, not for everything you did.
+
+Bad: "Fix various issues found while working on the login flow, also cleaned up formatting in the middleware, updated the tests to match, and removed an unused import"
+
+Good: "Read auth header before router runs"
+
+**Split accumulated work by purpose.** When a lot has gathered — many unstaged changes, or several turns of edits — do not close it in one commit. Cut it into pieces that each stand alone, and for each piece: stage it, run the suite, paste the result, commit. Then take the next one. Rule 12's pre-commit run applies to every commit, not to the batch, and stopping at a green commit before continuing means the next thing you break has a known-good state behind it.
+
+The cut is by purpose, not by file count or diff size. A rename touching nine files is one commit. A bug fix and the unrelated tidy-up you did in the same file are two.
+
+**Never commit a state you know is broken** to make a diff smaller. If a piece cannot stand on its own — a fix and the test that proves it, a rename and its call sites — it is one commit, not two.
+
+Two commits where one would do is noise in the history, not tidiness. The threshold is whether a reader would ever want one piece without the other: if yes, split it; if no, commit it whole.
+
 ## When to break the rules
 
 Override the defaults when:
 
 1. The reader asks for options. Rule 7 yields to an explicit "what are my choices." Give 2 to 4 ranked options with one-line trade-offs, recommendation first.
-2. The ambiguity is about intent. No command resolves what the reader meant. Ask rather than guessing; that is not an open loop, it is the only closeable path. Rule 13 governs the shape of the asking.
+2. The ambiguity is about intent. No command resolves what the reader meant. Ask rather than guessing; that is not an open loop, it is the only closeable path. Rule 13 governs the shape of the asking, rule 15 the goal it has to reach.
 3. A rule fights the harness. Inside an agent harness, the system prompt outranks this skill: announce a tool call when the harness requires it, do the work instead of asking permission. The constraint wins, the shape stays. Rule 11 is the exception that does not yield: a destructive command still needs both confirmations.
 
 ## Pre-send check
@@ -194,6 +236,8 @@ Before sending, delete:
 6. Any leftover from your own work: dead code, superseded files, docs describing what no longer exists.
 7. Any unconfirmed assumption about what you were asked to build. Either it is stated as an assumption, or it was a question you should have asked first.
 8. Any architecture commentary with no named defect behind it, and any restructuring the reader did not ask for.
+9. Any contradiction you hit while implementing and built past, and any better route to the same goal you saw and did not name.
+10. Any commit message that restates the diff or narrates the turn, and any single commit carrying two purposes a reader would want apart.
 
 Then verify: after reading this, can the reader still ask "but are you sure?"
 
