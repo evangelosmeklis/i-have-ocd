@@ -1,0 +1,6 @@
+{
+  "name": "i-have-ocd",
+  "version": "0.1.0",
+  "description": "Shape Gemini CLI output so nothing is left uncertain: evidence instead of reassurance, two certainty states, explicit scope, no open loops.",
+  "contextFileName": "GEMINI.md"
+}

@@ -1,0 +1,7 @@
+interface:
+  display_name: "I Have OCD"
+  short_description: "Evidence instead of reassurance"
+  default_prompt: "Use $i-have-ocd to back this response with evidence instead of reassurance."
+
+policy:
+  allow_implicit_invocation: true

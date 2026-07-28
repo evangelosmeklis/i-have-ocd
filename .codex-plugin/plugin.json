@@ -1,0 +1,37 @@
+{
+  "name": "i-have-ocd",
+  "version": "0.1.0",
+  "description": "Evidence-first output shaping for Codex: proof instead of reassurance, two certainty states, explicit scope, no open loops.",
+  "author": {
+    "name": "Evangelos Meklis",
+    "url": "https://github.com/evangelosmeklis"
+  },
+  "homepage": "https://github.com/evangelosmeklis/i-have-ocd",
+  "repository": "https://github.com/evangelosmeklis/i-have-ocd",
+  "license": "MIT",
+  "keywords": [
+    "ocd",
+    "output-style",
+    "verification",
+    "skills",
+    "codex"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "I Have OCD",
+    "shortDescription": "Evidence instead of reassurance",
+    "longDescription": "Shape Codex responses so nothing is left uncertain: show the artifact instead of claiming success, state certainty as verified or unverified, bound the blast radius of every change, keep the codebase clean, and confirm twice before anything destructive.",
+    "developerName": "Evangelos Meklis",
+    "category": "Productivity",
+    "capabilities": [
+      "Instructions"
+    ],
+    "websiteURL": "https://github.com/evangelosmeklis/i-have-ocd",
+    "defaultPrompt": [
+      "Use i-have-ocd for this task.",
+      "Back this answer with evidence instead of reassurance.",
+      "Review this response for unverified claims and open loops."
+    ],
+    "brandColor": "#0F766E"
+  }
+}
