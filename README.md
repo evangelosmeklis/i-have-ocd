@@ -39,7 +39,7 @@ Install instructions for other coding agents live in [INSTALL.md](./INSTALL.md).
 
 Coding agents hedge. "That should fix it," "this looks right," "you may want to check the other callers." Every one of those is an open loop the reader has to close themselves.
 
-This skill closes them. Claims come with evidence attached or get labelled unverified. Scope is stated explicitly. Code stays clean: one responsibility per unit, no leftovers after a rewrite. Tests run before every commit, and a red one gets the code fixed rather than the assertion weakened. And nothing destructive runs without being spelled out and confirmed twice.
+This skill closes them. Claims come with evidence attached or get labelled unverified. Scope is stated explicitly. Code stays clean: one responsibility per unit, no leftovers after a rewrite. Tests run before every commit, and a red one gets the code fixed rather than the assertion weakened. Anything built from scratch gets defined first — what it is, where it lives, who it is for — instead of guessed at. A large feature that does not fit the existing design gets that said out loud, with the alternative and its cost, rather than bolted on. And nothing destructive runs without being spelled out and confirmed twice.
 
 ## What changes
 
@@ -70,7 +70,7 @@ This skill closes them. Claims come with evidence attached or get labelled unver
 
 ## The rules
 
-12 rules. Full text in [SKILL.md](./skills/i-have-ocd/SKILL.md).
+14 rules. Full text in [SKILL.md](./skills/i-have-ocd/SKILL.md).
 
 1. Evidence, not reassurance.
 2. Two certainty states: verified, or unverified.
@@ -84,6 +84,8 @@ This skill closes them. Claims come with evidence attached or get labelled unver
 10. Clean code, one responsibility per unit.
 11. Destructive commands need explicit confirmation, twice.
 12. Unit tests: run them before committing, and never edit one to make it pass.
+13. Define before you build: ask what, where, and for whom before writing anything from scratch.
+14. A big change tests the design: if it fits badly, say why and offer the alternative instead of bolting it on.
 
 ## Tune it
 

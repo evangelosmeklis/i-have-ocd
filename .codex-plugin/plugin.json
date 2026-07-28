@@ -20,7 +20,7 @@
   "interface": {
     "displayName": "I Have OCD",
     "shortDescription": "Evidence instead of reassurance",
-    "longDescription": "Shape Codex responses so nothing is left uncertain: show the artifact instead of claiming success, state certainty as verified or unverified, bound the blast radius of every change, keep the codebase clean, and confirm twice before anything destructive.",
+    "longDescription": "Shape Codex responses so nothing is left uncertain: show the artifact instead of claiming success, state certainty as verified or unverified, bound the blast radius of every change, keep the codebase clean, define what is being built before building it, flag a large change that the current design cannot hold, and confirm twice before anything destructive.",
     "developerName": "Evangelos Meklis",
     "category": "Productivity",
     "capabilities": [
